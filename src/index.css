@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-empire-black text-white font-space;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #dc2626;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ef4444;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-lg;
+  }
+
+  .neon-border {
+    @apply border border-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.3)];
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px rgba(220, 38, 38, 0.5), 0 0 20px rgba(220, 38, 38, 0.3);
+  }
+
+  .btn-empire {
+    @apply px-6 py-3 bg-gradient-to-r from-red-900 to-red-700 text-white font-orbitron text-sm tracking-wider uppercase border border-red-500/50 rounded-sm hover:from-red-700 hover:to-red-500 transition-all duration-300 shadow-[0_0_15px_rgba(220,38,38,0.3)] hover:shadow-[0_0_25px_rgba(220,38,38,0.5)];
+  }
+
+  .btn-empire-outline {
+    @apply px-6 py-3 bg-transparent text-white font-orbitron text-sm tracking-wider uppercase border border-red-500/50 rounded-sm hover:bg-red-950/50 transition-all duration-300;
+  }
+
+  .card-empire {
+    @apply bg-empire-surface/80 backdrop-blur-sm border border-empire-border rounded-lg p-6 hover:border-red-500/30 transition-all duration-300;
+  }
+
+  .stat-value {
+    @apply font-orbitron text-3xl font-bold text-red-500;
+  }
+
+  .section-title {
+    @apply font-orbitron text-2xl font-bold tracking-wider uppercase mb-6;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-empire-dark rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-gradient-to-r from-red-800 to-red-500 rounded-full;
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(220, 38, 38, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(220, 38, 38, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@layer utilities {
+  .text-gradient-red {
+    @apply bg-gradient-to-r from-red-500 to-red-300 bg-clip-text text-transparent;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}
